@@ -1,0 +1,467 @@
+.dc-editor,
+.dc-editor .panel,
+.dc-summary,
+.dc-original,
+.dc-feedback,
+.dc-reflection {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.dc-editor .panel,
+.dc-summary {
+  container-type: inline-size;
+}
+.dc-editor h2,
+.dc-editor h3,
+.dc-feedback h3,
+.dc-original h2,
+.dc-event h2,
+.dc-prompt > span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+}
+.dc-editor h2 svg,
+.dc-editor h3 svg,
+.dc-original h2 svg,
+.dc-event h2 svg,
+.dc-feedback h3 svg,
+.dc-prompt svg {
+  color: var(--green);
+}
+.dc-totals,
+.dc-summary,
+.dc-bars,
+.dc-timeline,
+.dc-current,
+.dc-amount,
+.dc-remaining {
+  font-variant-numeric: tabular-nums;
+}
+.dc-totals {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: var(--soft);
+  padding: 16px 4px;
+  border-radius: 13px;
+  margin: 18px 0 10px;
+}
+.dc-totals > div {
+  display: grid;
+  text-align: center;
+  gap: 2px;
+}
+.dc-totals > div + div {
+  border-left: 1px solid var(--line);
+}
+.dc-totals strong {
+  font-size: clamp(13px, 4.2cqi, 23px);
+  color: var(--green);
+  letter-spacing: -0.025em;
+}
+.dc-editor small,
+.dc-summary small,
+.dc-prompt small {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.dc-distribution {
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  gap: 6%;
+  align-items: center;
+  margin-top: 18px;
+}
+.dc-donut {
+  position: relative;
+  width: min(100%, 200px);
+  margin: auto;
+}
+.dc-donut svg {
+  display: block;
+  width: 100%;
+}
+.dc-donut circle {
+  cursor: pointer;
+  transition: stroke-width 0.12s;
+}
+.dc-donut > span {
+  pointer-events: none;
+  position: absolute;
+  inset: 19%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.dc-donut strong {
+  font-size: clamp(17px, 4cqi, 26px);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+.dc-donut small {
+  max-width: 95%;
+  margin-top: 5px;
+  line-height: 1.25;
+}
+.dc-bars button {
+  width: 100%;
+  cursor: pointer;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-radius: 7px;
+  text-align: left;
+  font-size: 13px;
+  display: grid;
+  grid-template-columns: 39% 1fr auto;
+  gap: 8px;
+  align-items: center;
+  padding: 5px 6px;
+}
+.dc-bars button:hover,
+.dc-bars button[aria-pressed='true'] {
+  background: var(--soft);
+}
+.dc-bars button[aria-pressed='true'] > span:first-child {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.dc-bars b {
+  min-width: 4.3em;
+  text-align: right;
+}
+.dc-track {
+  display: block;
+  height: 8px;
+  border-radius: 3px;
+  background: #edf1ef;
+}
+.dc-track i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+}
+.dc-tip {
+  display: block;
+  margin-top: 14px;
+}
+.dc-editor .muted,
+.dc-feedback .muted {
+  font-size: 14px;
+  margin: 8px 0 14px;
+}
+.dc-timeline {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(113px, 100%), 1fr));
+  gap: 7px;
+}
+.dc-timeline button {
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 10px;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 4px;
+  font-size: 14px;
+}
+.dc-timeline button:hover {
+  border-color: var(--green);
+}
+.dc-timeline button[aria-pressed='true'] {
+  background: var(--green);
+  border-color: var(--green);
+  color: white;
+}
+.dc-timeline button[aria-pressed='true'] small {
+  color: #e6f4ef;
+}
+.dc-timeline button > small {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+.dc-timeline button > small::before {
+  content: '';
+  border: 1px solid currentColor;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+.dc-timeline button[aria-pressed='true'] > small::before {
+  background: currentColor;
+}
+.dc-timeline button > span {
+  font-size: 13px;
+}
+.dc-timeline button > span small {
+  font-size: 12px;
+}
+.dc-cells {
+  margin-top: 18px;
+}
+.dc-current,
+.dc-remaining,
+.dc-dialog-head,
+.dc-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.dc-current {
+  background: var(--soft);
+  border-radius: 9px;
+  padding: 9px 13px;
+  font-size: 15px;
+  color: var(--green);
+}
+.dc-remaining {
+  font-size: 15px;
+  margin-top: 13px;
+}
+.dc-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(97px, 27%);
+  gap: 8px;
+  align-items: start;
+  padding: 12px 3px;
+  border-bottom: 1px solid var(--line);
+}
+.dc-entry details {
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+}
+.dc-entry summary {
+  display: block;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  line-height: 1.5;
+  font-size: 15px;
+  font-weight: 400;
+}
+.dc-entry summary::-webkit-details-marker {
+  display: none;
+}
+.dc-entry summary::after {
+  display: none;
+}
+.dc-entry summary strong {
+  display: block;
+  color: var(--ink);
+}
+.dc-entry summary svg {
+  vertical-align: middle;
+  color: var(--green);
+}
+.dc-entry details[open] summary svg {
+  transform: rotate(180deg);
+}
+.dc-entry details div {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 6px;
+}
+.dc-entry details div p {
+  margin: 6px 0;
+}
+.dc-entry details div b {
+  color: var(--green);
+}
+.dc-amount {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding-left: 10px;
+  font-size: 13px;
+  color: var(--muted);
+  min-height: 42px;
+}
+.dc-amount input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 8px 9px 8px 37px;
+  border-radius: 9px;
+  text-align: right;
+  background: transparent;
+  font-size: 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.dc-amount input:focus {
+  background: transparent;
+  border-color: var(--green);
+}
+.dc-amount input[aria-invalid='true'] {
+  border-color: #b35b37;
+}
+.dc-error {
+  grid-column: 1/-1;
+  padding: 9px 13px;
+  border-radius: 9px;
+  color: #873a1d;
+  background: #fff2e6;
+  font-size: 14px;
+}
+.dc-error p {
+  margin: 3px 0;
+}
+.dc-prompt {
+  display: grid;
+  gap: 10px;
+}
+.dc-prompt > span {
+  font-size: 17px;
+  font-weight: 700;
+}
+.dc-prompt small {
+  font-size: 15px;
+  font-weight: 400;
+}
+.dc-prompt textarea {
+  width: 100%;
+  resize: vertical;
+}
+.dc-prompt + .dc-error {
+  margin-top: 12px;
+}
+.dc-actions {
+  margin-top: 18px;
+}
+.dc-actions small {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.dc-dialog {
+  color: var(--ink);
+  background: #fff;
+  border: none;
+  border-radius: 18px;
+  width: min(660px, 94vw);
+  margin: auto;
+  padding: clamp(16px, 4vw, 28px);
+  max-height: 89dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.dc-dialog::backdrop {
+  background: #132c2994;
+}
+.dc-dialog-head {
+  margin-bottom: 15px;
+}
+.dc-dialog-head h2 {
+  font-size: 20px;
+}
+.dc-dialog .dc-actions {
+  justify-content: flex-end;
+}
+.dc-summary {
+  display: grid;
+  gap: 12px;
+  font-size: 15px;
+}
+.dc-summary .dc-totals {
+  margin-bottom: 0;
+}
+.dc-source {
+  display: grid;
+  grid-template-columns: minmax(110px, 31%) minmax(0, 1fr) max-content;
+  align-items: start;
+  gap: 10px;
+  font-size: 14px;
+  border-bottom: 1px solid var(--line);
+  padding: 0 0 11px;
+}
+.dc-source > div {
+  display: grid;
+  gap: 3px;
+}
+.dc-long {
+  margin: 5px 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.dc-feedback > div {
+  display: flex;
+  gap: 9px;
+  margin-top: 15px;
+  font-size: 15px;
+}
+.dc-feedback > div svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--green);
+}
+.dc-feedback > div p {
+  margin: 3px 0;
+}
+.dc-feedback > p {
+  margin: 14px 0 0;
+}
+.dc-summary + .dc-feedback {
+  margin-top: 20px;
+}
+.dc-event h2 {
+  margin-top: 12px;
+}
+.dc-event p {
+  margin: 10px 0 0;
+}
+
+@container (max-width: 475px) {
+  .dc-distribution {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .dc-donut {
+    width: 145px;
+  }
+  .dc-bars button {
+    grid-template-columns: 40% 1fr minmax(66px, auto);
+    gap: 6px;
+    padding: 4px 0;
+  }
+  .dc-totals small {
+    font-size: 12px;
+  }
+  .dc-source {
+    grid-template-columns: 1fr auto;
+    gap: 4px;
+  }
+  .dc-source > div:nth-child(2) {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  .dc-amount input {
+    padding-right: 6px;
+    padding-left: 33px;
+  }
+  .dc-timeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dc-entry:has(details[open]) {
+    grid-template-columns: 1fr;
+  }
+  .dc-entry:has(details[open]) .dc-amount {
+    width: 132px;
+    justify-self: end;
+  }
+}
