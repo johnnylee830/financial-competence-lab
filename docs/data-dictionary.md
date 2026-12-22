@@ -46,3 +46,17 @@
 | 任務與評閱 | transfer_task_submit、session_complete、dynamic_event_view、dynamic_decision_submit、review_update | 遷移方案、完成主流程、報價變動、延伸提交及評閱快照。session_complete 後仍可有延伸或評閱事件 |
 
 儲存與匯入只防止意外覆寫或格式錯誤，無法提供簽章、監考或研究者身分驗證。
+
+## 嵌入式經驗取樣（EES）
+
+Sofie 主任務在首次進入資訊評估（`explore`）、開始資金配置（`decision`）、提交原始決策並進入反思（`reflection`）時，各提供一則短訊。重整或返回該階段會沿用同一則短訊。未回答就離開會保留為「未作答」，返回後可回覆。提交或明確略過後即結束這次取樣。三種模式使用同一組訊息與量尺，遷移和動態延伸不出現這組短訊。
+
+| eventType | targetId 與 payload |
+| --- | --- |
+| `ees_prompt` | `sofie-explore-v1`、`sofie-decision-v1` 或 `sofie-reflection-v1`。payload.speaker 是 Sofie |
+| `ees_response` | 沿用提示 ID。difficulty、confidence 各為整數 1–5，obstacle 是最長 160 字元的選填文字，空字串表示未填 |
+| `ees_skip` | 沿用提示 ID，payload 為空物件，代表學生主動略過 |
+
+難度 1 表示一點也不難，5 表示非常難。信心 1 表示完全沒信心，5 表示非常有信心。回覆是當下自陳，不列入能力評分。沒有出現提示的舊紀錄或未造訪階段沒有 EES 記錄。
+
+`ees.csv` 每則提示一列，含活動、匿名參與者、模式、情境版本、階段、提示 ID、狀態、提示與回覆或略過的時間和事件序號，以及回答欄位。狀態 `answered`、`skipped`、`pending` 分別代表已回覆、已略過、未作答。未回覆的量尺及文字留空。EES 完整事件也包含在 `events.csv` 和 `sessions.json`。

@@ -5,6 +5,7 @@ import { sofie, transfer } from '../explore/data'
 import type { Answers, Question, Scenario, Session, Work } from '../types'
 import { releases } from '../scenario'
 import { reviewKeys } from './rubric'
+import { validEesEvents } from '../ees'
 
 export { stageNames }
 
@@ -126,7 +127,8 @@ function validSession(raw: unknown): raw is Session {
     !validAnswers(posttest, s.posttest, s.postScore) ||
     !validWork(sofie, s.main) ||
     !validWork(transfer, s.transfer) ||
-    !validEvents(s)
+    !validEvents(s) ||
+    !validEesEvents(s.events)
   )
     return false
 

@@ -1,4 +1,5 @@
 import type { LogEvent, Session } from '../types'
+import { eesSamples } from '../ees'
 import { allocationScore, numeracy, reviewKeys } from './rubric'
 
 const participantHeaders = [
@@ -37,6 +38,49 @@ const eventHeaders: (keyof LogEvent)[] = [
   'sequenceNumber',
   'schemaVersion',
 ]
+
+const eesHeaders = [
+  'sessionId',
+  'participantId',
+  'activityCode',
+  'scaffoldMode',
+  'scenarioVersion',
+  'stage',
+  'promptId',
+  'status',
+  'promptTimestamp',
+  'outcomeTimestamp',
+  'promptSequenceNumber',
+  'outcomeSequenceNumber',
+  'difficulty',
+  'confidence',
+  'obstacle',
+]
+
+export function eesCsv(sessions: Session[]) {
+  return encodeCsv([
+    eesHeaders,
+    ...sessions.flatMap((s) =>
+      eesSamples(s.events).map(({ prompt, outcome, status, answer }) => [
+        s.id,
+        s.participantId,
+        s.code,
+        prompt.scaffoldMode,
+        prompt.scenarioVersion,
+        prompt.stage,
+        prompt.targetId,
+        status,
+        prompt.timestamp,
+        outcome?.timestamp,
+        prompt.sequenceNumber,
+        outcome?.sequenceNumber,
+        answer?.difficulty,
+        answer?.confidence,
+        answer?.obstacle,
+      ]),
+    ),
+  ])
+}
 
 type Cell = number | string | null | undefined
 function quote(value: Cell) {
@@ -130,11 +174,12 @@ export function parseCsv(raw: string): string[][] {
 
 export function importCsv(raw: string) {
   const [headers, ...rows] = parseCsv(raw)
-  const name = (['participants', 'events'] as const).find((type) => {
-    const expected = type === 'participants' ? participantHeaders : eventHeaders
+  const headerByType = { participants: participantHeaders, events: eventHeaders, ees: eesHeaders }
+  const name = (['participants', 'events', 'ees'] as const).find((type) => {
+    const expected = headerByType[type]
     return headers?.length === expected.length && headers.every((h, i) => h === expected[i])
   })
-  if (!name) throw new Error('請選擇由本版 FinLab 匯出的 participants.csv 或 events.csv。')
+  if (!name) throw new Error('請選擇由本版 FinLab 匯出的 participants.csv、events.csv 或 ees.csv。')
   if (rows.some((row) => row.length !== headers.length)) throw new Error('CSV 資料的欄位數與標題不符。')
   return { name, headers, rows }
 }

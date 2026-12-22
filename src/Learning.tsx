@@ -23,6 +23,8 @@ import { scenarioFor } from './scenario'
 import { Analysis, Exploration, Calculator } from './explore'
 import { Allocation, Reflection, Dynamic } from './decision'
 import { money, totalAssigned, whenDue } from './decision/engine'
+import { EesCheckIn } from './EesCheckIn'
+import { promptFor } from './ees'
 
 function Story({ scenario, work, mode, update }: WorkProps) {
   const main = scenario.id === 'sofie'
@@ -322,10 +324,12 @@ function Workspace({
       {isReflection ? (
         <>
           <h2>反思與修正</h2>
+          <EesCheckIn key={stage} session={s} change={change} />
           <Followup s={s} change={change} log={log} finish={finish} />
         </>
       ) : (
         <div className="work-columns">
+          {!isTransfer && promptFor(stage) && <EesCheckIn key={stage} session={s} change={change} />}
           <div className="stack work-primary">
             {config.mode !== 'C' && (
               <div className="row between">

@@ -693,6 +693,21 @@ main:has(.hero) {
 .work-primary {
   gap: 18px;
 }
+@media (min-width: 901px) {
+  .work-columns:has(> .ees-panel) {
+    grid-template-areas: 'work ees' 'work support';
+    grid-template-rows: auto 1fr;
+  }
+  .work-columns:has(> .ees-panel) > .work-primary {
+    grid-area: work;
+  }
+  .work-columns:has(> .ees-panel) > .ees-panel {
+    grid-area: ees;
+  }
+  .work-columns:has(> .ees-panel) > .support {
+    grid-area: support;
+  }
+}
 .small-pager {
   color: var(--green);
   font-weight: 700;
@@ -1190,6 +1205,38 @@ main:has(.hero) {
   footer .row {
     gap: 4px;
   }
+}
+.ees-panel {
+  background: #edf6f1;
+  border-color: #c0dace;
+}
+.ees-panel h3 {
+  font-size: 1rem;
+}
+.ees-panel h3 svg {
+  color: var(--green);
+}
+.ees-panel > p {
+  margin-block: 8px 0;
+}
+.ees-form {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+}
+.ees-form label {
+  font-size: 0.9rem;
+}
+.ees-ratings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 143px), 1fr));
+  gap: 12px;
+}
+.ees-form select {
+  width: 100%;
+}
+.ees-form .muted {
+  font-size: 0.8rem;
 }
 @media (prefers-reduced-motion: reduce) {
   * {

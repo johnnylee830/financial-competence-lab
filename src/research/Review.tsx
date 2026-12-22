@@ -3,6 +3,7 @@ import { ArrowLeft, ClipboardCheck, History } from 'lucide-react'
 import { modeNames, type Review, type Session } from '../types'
 import { stageNames } from './exchange'
 import { Evidence } from './Evidence'
+import { EesHistory } from './EesHistory'
 import { Performance, TestReview, TestStats } from './Report'
 import { canReview, decisionOf, manualCriteria, taskNames, type Task } from './rubric'
 
@@ -121,12 +122,13 @@ function Timeline({ session }: { session: Session }) {
   )
 }
 
-type DetailView = Task | 'tests' | 'timeline' | 'profile'
+type DetailView = Task | 'tests' | 'timeline' | 'profile' | 'ees'
 const labels: Record<DetailView, string> = {
   ...taskNames,
   tests: '測驗結果',
   timeline: '操作時間軸',
   profile: '問卷資料',
+  ees: 'EES 回覆',
 }
 const profileLabels: Record<string, string> = {
   education: '學習階段',
@@ -169,6 +171,8 @@ export function ParticipantDetail({ session: s, onReview, goBack }: ReviewProps 
         </section>
       ) : view === 'timeline' ? (
         <Timeline session={s} />
+      ) : view === 'ees' ? (
+        <EesHistory session={s} />
       ) : view === 'profile' ? (
         <section className="panel stack">
           <h3>匿名背景與先備條件</h3>

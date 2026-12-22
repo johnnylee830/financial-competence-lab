@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { Download, Upload, X } from 'lucide-react'
 import type { Session } from '../types'
-import { eventsCsv, participantsCsv, importCsv } from './csv'
+import { eventsCsv, participantsCsv, importCsv, eesCsv } from './csv'
 import { downloadFile, exportSessions, importSessions } from './exchange'
 
 export type ImportProps = { sessions: Session[]; onImport: (newSessions: Session[]) => Promise<void> }
@@ -106,7 +106,7 @@ export function ExchangePanel({ sessions, onImport }: ImportProps) {
       </div>
       <p className="muted">
         匯出本機全部活動，含未完成的紀錄。CSV 可匯入預覽。跨裝置移轉請使用
-        JSON，會保留巢狀資料及評閱，並略過同一活動 ID。
+        JSON，會保留巢狀資料及評閱，並略過同一活動 ID。EES 專用 CSV 每則提示一列，含已回答、略過及未作答。
       </p>
       <div className="row">
         <button
@@ -124,6 +124,14 @@ export function ExchangePanel({ sessions, onImport }: ImportProps) {
         >
           <Download />
           events.csv
+        </button>
+        <button
+          className="btn"
+          disabled={!sessions.some((s) => s.events.some((e) => e.eventType === 'ees_prompt'))}
+          onClick={() => downloadFile('ees.csv', eesCsv(sessions))}
+        >
+          <Download />
+          ees.csv
         </button>
         <button
           className="btn"
